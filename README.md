@@ -2,6 +2,10 @@
 
 Geo Tasks é um aplicativo Flutter para gerenciamento de tarefas com autenticação, sincronização em tempo real e suporte a geolocalização.
 
+> [!IMPORTANT]
+> **Este repositório não inclui um projeto Firebase.** O projeto Firebase original foi desativado e as chaves antigas que aparecem no histórico de commits não funcionam mais.
+> Para rodar o app, crie o seu próprio projeto Firebase e siga a seção [Configuração Local](#configuração-local).
+
 ![Flutter](https://img.shields.io/badge/Flutter-3.x-blue)
 ![Provider](https://img.shields.io/badge/State%20Management-Provider-green)
 ![Firebase](https://img.shields.io/badge/Backend-Firebase-orange)

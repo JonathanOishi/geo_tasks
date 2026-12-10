@@ -41,7 +41,7 @@ class DefaultFirebaseOptions {
     final value = dotenv.env[keyName]?.trim() ?? '';
     if (value.isEmpty) {
       throw StateError(
-        'Firebase API key ausente: configure $keyName no arquivo .env.',
+        'Configuração do Firebase ausente: preencha $keyName no arquivo .env.',
       );
     }
     return value;
@@ -49,18 +49,18 @@ class DefaultFirebaseOptions {
 
   static FirebaseOptions get android => FirebaseOptions(
     apiKey: _requireEnv('FIREBASE_API_KEY_ANDROID'),
-    appId: '1:600947018057:android:29a46ce9bec7a7e67c3298',
-    messagingSenderId: '600947018057',
-    projectId: 'geotasks-1f310',
-    storageBucket: 'geotasks-1f310.firebasestorage.app',
+    appId: _requireEnv('FIREBASE_APP_ID_ANDROID'),
+    messagingSenderId: _requireEnv('FIREBASE_MESSAGING_SENDER_ID'),
+    projectId: _requireEnv('FIREBASE_PROJECT_ID'),
+    storageBucket: _requireEnv('FIREBASE_STORAGE_BUCKET'),
   );
 
   static FirebaseOptions get ios => FirebaseOptions(
     apiKey: _requireEnv('FIREBASE_API_KEY_IOS'),
-    appId: '1:600947018057:ios:a6488f2d8196886e7c3298',
-    messagingSenderId: '600947018057',
-    projectId: 'geotasks-1f310',
-    storageBucket: 'geotasks-1f310.firebasestorage.app',
-    iosBundleId: 'com.example.geoTasks',
+    appId: _requireEnv('FIREBASE_APP_ID_IOS'),
+    messagingSenderId: _requireEnv('FIREBASE_MESSAGING_SENDER_ID'),
+    projectId: _requireEnv('FIREBASE_PROJECT_ID'),
+    storageBucket: _requireEnv('FIREBASE_STORAGE_BUCKET'),
+    iosBundleId: _requireEnv('FIREBASE_IOS_BUNDLE_ID'),
   );
 }

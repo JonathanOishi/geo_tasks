@@ -55,3 +55,7 @@ app.*.map.json
 *.keystore
 android/key.properties
 ios/Runner/Secrets.xcconfig
+
+# Firebase: cada pessoa usa o proprio projeto (ver README)
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist

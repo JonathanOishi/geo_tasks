@@ -87,20 +87,29 @@ O projeto segue separação por feature com MVVM:
 
 ## Configuração Local
 
-Antes de executar o app, crie o arquivo `.env` a partir do exemplo:
+O repositório não traz as chaves do Firebase. Para rodar, use o seu próprio projeto:
+
+1. Crie um projeto no [Firebase Console](https://console.firebase.google.com/) e ative **Authentication (e-mail/senha)** e **Cloud Firestore**.
+2. Adicione um app **Android** com o pacote `com.example.geo_tasks` e baixe o `google-services.json` para `android/app/`.
+3. (iOS) Adicione um app **iOS** com o bundle `com.example.geoTasks` e baixe o `GoogleService-Info.plist` para `ios/Runner/`.
+4. Crie o `.env` a partir do exemplo e preencha com os dados desses arquivos:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Preencha as chaves necessárias:
-
 ```env
+FIREBASE_PROJECT_ID=
+FIREBASE_MESSAGING_SENDER_ID=
+FIREBASE_STORAGE_BUCKET=
 FIREBASE_API_KEY_ANDROID=
+FIREBASE_APP_ID_ANDROID=
 FIREBASE_API_KEY_IOS=
+FIREBASE_APP_ID_IOS=
+FIREBASE_IOS_BUNDLE_ID=com.example.geoTasks
 ```
 
-O app carrega esse arquivo antes de inicializar o Firebase.
+O `.env`, o `google-services.json` e o `GoogleService-Info.plist` estão no `.gitignore` e não devem ser commitados. O app carrega o `.env` antes de inicializar o Firebase e avisa qual variável está faltando.
 
 ## Testes
 
